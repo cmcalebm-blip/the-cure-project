@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data — The Cure Project</title>
+<meta name="description" content="Open datasets and computational results published with PR #4007 — epitope screens, binding predictions, audits, and costings.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">The Cure Project</a>
+    <nav>
+      <a href="index.html">Mission</a>
+      <a href="science.html">Science</a>
+      <a href="research.html">Research</a>
+      <a href="data.html" class="active">Data</a>
+      <a href="progress.html">Progress</a>
+      <a href="team.html">Team</a>
+      <a href="contribute.html">Contribute</a>
+      <a href="funding.html">Funding</a>
+    </nav>
+    <a class="pr-button" href="https://github.com/Okidoki9903/unsolved-science/pull/4007">PR #4007 &#8599;</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">Data</div>
+      <h1>Open data</h1>
+      <p class="page-intro">Datasets and computational results are published with <a href="https://github.com/Okidoki9903/unsolved-science/pull/4007">PR #4007</a>. This page indexes them. There is no separate download portal yet &mdash; the PR is the permanent technical record, and every artifact below lives there.</p>
+    </section>
+
+    <h2>Published with PR #4007</h2>
+    <table>
+      <tr><th>Dataset / artifact</th><th>What it contains</th><th>Status</th></tr>
+      <tr>
+        <td>Epitope screen (876 15-mers)</td>
+        <td>Sliding-window screen across Bos d 9, Bos d 5, Gal d 1, Gal d 2 against 10 HLA alleles (MixMHC2pred 2.1-beta1), with the IgE mask applied and the mask correction that zeroed the shortlist</td>
+        <td>Published; shortlist zero</td>
+      </tr>
+      <tr>
+        <td>Archila 2017, Table E2 transcription</td>
+        <td>All 23 published milk CD4 T-cell epitopes, verified by exact string match against UniProt mature proteins; three label discrepancies corrected (Bos d 9 row 8 off by 8; Bos d 11 row 19 and Bos d 12 row 23 off by 3)</td>
+        <td>Published; 17/23 match mature numbering exactly</td>
+      </tr>
+      <tr>
+        <td>NetMHCIIpan 4.3k EL cross-check</td>
+        <td>26/26 resolvable epitope&ndash;allele pairs; 0 strong binders, 5 weak binders; CSV verified programmatically against the raw DTU output with zero mismatches</td>
+        <td>Published</td>
+      </tr>
+      <tr>
+        <td>TFold/seqnn register analysis</td>
+        <td>26 pairs &times; 12 registers (312 rows); exactly 4 pairs with a runner-up within 2&times; of the best binder, all weak micromolar (11.8&ndash;36.1 &micro;M); fold differences recomputed with zero mismatches</td>
+        <td>Published as supplied (TFold was not re-executed locally; recorded honestly in the PR)</td>
+      </tr>
+      <tr>
+        <td>BSA 36-tile mapping panel</td>
+        <td>36 peptide tiles covering the published Tanabe IgE loci of bovine serum albumin (UniProt P02769, mature 25&ndash;607); every sequence verified by exact match</td>
+        <td>Published; array PAUSED pending a BSA-reactivity pre-screen</td>
+      </tr>
+      <tr>
+        <td>Gal d 4 (egg lysozyme) files</td>
+        <td>39-peptide library, provisional mask, and binding verdicts: both surviving 15-mers are non-binders on two predictors (MixMHC2pred best 18.6 / 27.1; NetMHCIIpan 4.3k EL best 41.179 / 42.767)</td>
+        <td>Published; mask incomplete (5 Wang intervals unverified), release not allowed</td>
+      </tr>
+      <tr>
+        <td>Dual-remission endpoint audit</td>
+        <td>OUtMATCH counts verified against Wood et al. NEJM 2024 (milk 27/41, egg 34/51); joint dual-success rate undetermined by published margins (0&ndash;100% for a hypothetical 20-person dual-allergic cohort)</td>
+        <td>Published</td>
+      </tr>
+      <tr>
+        <td>Altered peptide ligand (APL) audit</td>
+        <td>All 31 epitope-to-restriction pairs audited; zero qualified candidates; all 23 epitopes intersect at least one documented IgE interval</td>
+        <td>Published; HOLD</td>
+      </tr>
+      <tr>
+        <td>Recall&ndash;washout&ndash;recall pilot protocol Rev 3</td>
+        <td>Full prespecified protocol: Stage 0 gate, four conditions per donor, washout verification by two methods, clone-tracking gate, go/no-go criteria</td>
+        <td>Published; draft for a core, not yet sent/quoted/approved</td>
+      </tr>
+      <tr>
+        <td>BAT lab costing plan</td>
+        <td>Basophil activation test costing, arithmetic re-added exactly: $104,700 / $214,720 total (direct $69,800 / $134,200 + F&amp;A 50% / 60%)</td>
+        <td>Published; figures labeled ESTIMATE</td>
+      </tr>
+    </table>
+
+    <h2>What is not here</h2>
+    <ul>
+      <li>No patient-level data. No personal medical information is published, and none will be.</li>
+      <li>No fabricated download links. If an artifact is not in the PR, it is not linked from this page.</li>
+      <li>The Gal d 4 mature FASTA was claimed twice by a research partner and never arrived; the verified printed UniProt sequence stands as the reference. It will be added when a verified copy exists.</li>
+    </ul>
+
+    <h2>Reproduction</h2>
+    <p>Results in the PR were reproduced where possible: seqnn fold differences recomputed with zero mismatches; the NetMHCIIpan CSV checked against raw DTU output with zero mismatches; all cost totals, well counts, and power bounds re-added by hand. Where reproduction was not possible (TFold/seqnn was not re-executed locally &mdash; no TFold environment exists in the working environment), the PR says so plainly.</p>
+    <p>Found an error? <a href="contribute.html">Contribute</a> &mdash; corrections are welcome, and the record is corrected visibly, not quietly.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <nav>
+      <a href="index.html">Mission</a><a href="science.html">Science</a><a href="research.html">Research</a><a href="data.html">Data</a><a href="progress.html">Progress</a><a href="team.html">Team</a><a href="contribute.html">Contribute</a><a href="funding.html">Funding</a>
+    </nav>
+    <span>The Cure Project &middot; Open science &middot; No cure claimed &middot; Founder: <strong>cmcalebm-blip</strong></span>
+    <span>Flagship record: <a href="https://github.com/Okidoki9903/unsolved-science/pull/4007">PR #4007 &mdash; HLTH-20149</a> (OPEN, rev 23)</span>
+  </div>
+</footer>
+</body>
+</html>
