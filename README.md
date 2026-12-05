@@ -20,8 +20,8 @@ Live site: https://cmcalebm-blip.github.io/the-cure-project/
 ## Flagship record
 
 [PR #4007 — HLTH-20149](https://github.com/Okidoki9903/unsolved-science/pull/4007)
-(OPEN, rev 29): the peptide-first prediction, the falsification criteria,
-the pilot protocol (Rev 9, current plan v5), and all supporting artifacts.
+(OPEN, rev 30): the peptide-first prediction, the falsification criteria,
+the pilot protocol (Rev 9, current plan v5 literature update), and all supporting artifacts.
 
 ## Pages
 
